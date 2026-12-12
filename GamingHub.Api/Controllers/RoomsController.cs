@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using GamingHub.Api.Data.Dtos.Rooms;
+using GamingHub.Api.Data.Dtos.Games;
+using GamingHub.Api.Data.Dtos.Stations;
 using GamingHub.Api.Data.Entities;
 using GamingHub.Api.Repositories;
 using GamingHub.Api.Data.Paging;
@@ -14,6 +16,7 @@ namespace GamingHub.Api.Controllers
     ///api/rooms POST 201
     ///api/rooms/{roomId} PUT 200
     ///api/rooms/{roomId} DELETE 204
+    ///api/rooms/{roomId}/details GET 200
 
     [ApiController]
     [Route("api/rooms")]
@@ -48,6 +51,28 @@ namespace GamingHub.Api.Controllers
             var room = await _roomsRepository.Get(roomId);
             if (room == null) { return NotFound(); }
             return Ok(_mapper.Map<RoomDto>(room));
+        }
+
+        [HttpGet("{roomId}/details")]
+        [AllowAnonymous]
+        public async Task<ActionResult<RoomDetailsDto>> GetDetails(int roomId)
+        {
+            var room = await _roomsRepository.GetDetails(roomId);
+            if (room == null) { return NotFound(); }
+
+            var games = room.Stations
+                .SelectMany(s => s.Games)
+                .DistinctBy(g => g.Id)
+                .OrderBy(g => g.Title);
+
+            var details = new RoomDetailsDto(
+                room.Id, room.Name, room.Type, room.Description, room.HourlyRate,
+                room.Stations.Count,
+                room.Stations.Count(s => s.IsActive),
+                games.Select(o => _mapper.Map<GameDto>(o)),
+                room.Stations.Select(o => _mapper.Map<StationDto>(o)));
+
+            return Ok(details);
         }
 
         [HttpPost]

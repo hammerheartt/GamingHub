@@ -60,3 +60,10 @@ export type PaginationMetadata = {
     previousPageLink: string | null
     nextPageLink: string | null
 }
+
+export type RoomDetails = Room & {
+    stationCount: number
+    activeStationCount: number
+    games: Game[]
+    stations: Station[]
+}

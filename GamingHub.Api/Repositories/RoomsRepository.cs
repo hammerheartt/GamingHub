@@ -13,6 +13,7 @@ namespace GamingHub.Api.Repositories
         Task<Room> Update(Room room);
         Task Delete(Room room);
         Task<bool> HasStations(int roomId);
+        Task<Room?> GetDetails(int roomId); 
     }
 
     public class RoomsRepository : IRoomsRepository
@@ -49,5 +50,12 @@ namespace GamingHub.Api.Repositories
         }
 
         public async Task<bool> HasStations(int roomId) { return await _db.Stations.AnyAsync(s => s.RoomId == roomId); }
+
+        public async Task<Room?> GetDetails(int roomId)
+        {
+            return await _db.Rooms.Include(o => o.Stations.OrderBy(s => s.Id))
+                                  .ThenInclude(s => s.Games)
+                                  .FirstOrDefaultAsync(o => o.Id == roomId);
+        }
     }
 }
