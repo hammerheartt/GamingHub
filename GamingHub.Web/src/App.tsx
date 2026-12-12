@@ -1,28 +1,29 @@
-import { useEffect, useState } from 'react'
-import { apiPaged } from './api/client'
-import type { Room } from './api/types'
-import { useAuth } from './auth/AuthContext'
+import { Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import RequireAuth from './components/RequireAuth'
+import RequireRole from './components/RequireRole'
+import HomePage from './pages/HomePage'
+import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
-    const { user, login, logout } = useAuth()
-    const [rooms, setRooms] = useState<Room[]>([])
-    const [error, setError] = useState('')
-
-    useEffect(() => {
-        apiPaged<Room>('/rooms')
-            .then(res => setRooms(res.items))
-            .catch(e => setError(e.message))
-    }, [])
-
     return (
-        <div style={{ padding: 24 }}>
-            <h1>GamingHub test</h1>
-            <p>User: {user ? `${user.userName} (${user.roles.join(', ')})` : 'guest'}</p>
-            {user
-                ? <button onClick={logout}>Logout</button>
-                : <button onClick={() => login('admin', 'Admin123!')}>Login as admin</button>}
-            {error && <p style={{ color: 'red' }}>{error}</p>}
-            <ul>{rooms.map(r => <li key={r.id}>{r.name} ({r.type}), {r.hourlyRate} €/h</li>)}</ul>
-        </div>
+        <Routes>
+            <Route element={<Layout />}>
+                <Route index element={<HomePage />} />
+                <Route path="rooms" element={<ComingSoon title="Rooms" />} />
+                <Route path="games" element={<ComingSoon title="Games" />} />
+                <Route path="login" element={<ComingSoon title="Login" />} />
+                <Route path="register" element={<ComingSoon title="Register" />} />
+
+                <Route element={<RequireAuth />}>
+                    <Route path="reservations" element={<ComingSoon title="My reservations" />} />
+                    <Route element={<RequireRole roles={['Admin']} />}>
+                        <Route path="admin" element={<ComingSoon title="Admin" />} />
+                    </Route>
+                </Route>
+
+                <Route path="*" element={<ComingSoon title="Page not found" />} />
+            </Route>
+        </Routes>
     )
 }
