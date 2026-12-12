@@ -25,12 +25,17 @@ export default function RoomsPage() {
     const [error, setError] = useState('')
 
     useEffect(() => {
-        setLoading(true)
         apiPaged<Room>(`/rooms?pageNumber=${page}&pageSize=${PAGE_SIZE}`)
             .then(res => { setRooms(res.items); setTotalPages(res.meta.totalPages) })
             .catch(() => setError('Could not load rooms'))
             .finally(() => setLoading(false))
     }, [page])
+
+    function changePage(next: number) {
+        setLoading(true)
+        setPage(next)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
 
     if (error) return <p className="form-error" role="alert">{error}</p>
 
@@ -38,7 +43,7 @@ export default function RoomsPage() {
         <>
             <h1>Rooms</h1>
             <div className="pager">
-                <button className="pager-btn pager-prev" onClick={() => setPage(p => p - 1)}
+                <button className="pager-btn pager-prev" onClick={() => changePage(page - 1)}
                         disabled={page <= 1 || loading} aria-label="Previous rooms">
                     <ChevronLeft size={28} />
                 </button>
@@ -58,7 +63,7 @@ export default function RoomsPage() {
                     ))}
                 </div>
 
-                <button className="pager-btn pager-next" onClick={() => setPage(p => p + 1)}
+                <button className="pager-btn pager-next" onClick={() => changePage(page + 1)}
                         disabled={page >= totalPages || loading} aria-label="Next rooms">
                     <ChevronRight size={28} />
                 </button>
