@@ -8,6 +8,8 @@ import { useAuth } from '../auth/AuthContext'
 import { hasRole } from '../auth/jwt'
 import Modal from './Modal'
 
+export type LayoutContext = { askLogin: () => void }
+
 export default function Layout() {
     const { user, loading, logout } = useAuth()
     const [open, setOpen] = useState(false)
@@ -78,7 +80,7 @@ export default function Layout() {
             </header>
 
             <main className="content">
-                <Outlet />
+                <Outlet context={{ askLogin: () => setAskLogin(true) } satisfies LayoutContext} />
             </main>
 
             <footer className="footer">

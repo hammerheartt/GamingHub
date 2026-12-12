@@ -187,6 +187,21 @@ a { color: var(--accent); }
   .tiles { grid-template-columns: repeat(5, 1fr); }
 }
 
+/* ---------- station details ---------- */
+.spec-list { display: grid; gap: 0; margin: 4px 0 8px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.spec-list div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--surface); }
+.spec-list div + div { border-top: 1px solid var(--border); }
+.spec-list dt { color: var(--muted); }
+.spec-list dd { margin: 0; font-weight: 600; text-align: right; }
+.btn-lg { padding: 12px 24px; font-size: 1.05rem; justify-content: center; }
+
+.slots { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: 1fr; }
+.slots li { display: flex; justify-content: space-between; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--danger); border-radius: 8px; }
+.slots span { color: var(--muted); }
+
+@media (min-width: 640px) { .slots { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .slots { grid-template-columns: repeat(3, 1fr); } }
+
 /* ---------- footer ---------- */
 .footer {
   background: linear-gradient(135deg, var(--footer-bg), #0b3442);

@@ -7,6 +7,7 @@ import RegisterPage from './pages/RegisterPage'
 import HomePage from './pages/HomePage'
 import RoomsPage from './pages/RoomsPage'
 import RoomDetailsPage from './pages/RoomDetailsPage'
+import StationDetailsPage from './pages/StationDetailsPage'
 import ErrorMessage from './components/ErrorMessage'
 import ComingSoon from './pages/ComingSoon'
 
@@ -17,6 +18,7 @@ export default function App() {
                 <Route index element={<HomePage />} />
                 <Route path="rooms" element={<RoomsPage />} />
                 <Route path="rooms/:roomId" element={<RoomDetailsPage />} />
+                <Route path="rooms/:roomId/stations/:stationId" element={<StationDetailsPage />} />
                 <Route path="games" element={<ComingSoon title="Games" />} />
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
