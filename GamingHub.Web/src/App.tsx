@@ -5,6 +5,8 @@ import RequireRole from './components/RequireRole'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import HomePage from './pages/HomePage'
+import RoomsPage from './pages/RoomsPage'
+import RoomStationsPage from './pages/RoomStationsPage'
 import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
@@ -12,7 +14,8 @@ export default function App() {
         <Routes>
             <Route element={<Layout />}>
                 <Route index element={<HomePage />} />
-                <Route path="rooms" element={<ComingSoon title="Rooms" />} />
+                <Route path="rooms" element={<RoomsPage />} />
+                <Route path="rooms/:roomId" element={<RoomStationsPage />} />
                 <Route path="games" element={<ComingSoon title="Games" />} />
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
