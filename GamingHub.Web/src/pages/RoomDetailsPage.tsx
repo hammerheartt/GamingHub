@@ -33,7 +33,7 @@ export default function RoomDetailsPage() {
     if (error || !room) return <ErrorMessage message={error} backTo="/rooms" backLabel="All rooms" />
     function handleReserve() {
         if (!user) return askLogin()
-        navigate(`/book?roomId=${roomId}`)
+        navigate(`/reserve?roomId=${roomId}`)
     }
     const TypeIcon = room.type === 'Console' ? Gamepad2 : Monitor
 

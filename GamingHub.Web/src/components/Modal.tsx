@@ -29,7 +29,7 @@ export default function Modal({ open, title, onClose, children }: Props) {
         >
             <div className="modal-body">
                 <div className="modal-header">
-                    <h2 id={titleId}>{title}</h2>
+                    {title ? <h2 id={titleId}>{title}</h2> : <span />}
                     <button className="icon-btn" onClick={onClose} aria-label="Close">
                         <X size={20} />
                     </button>

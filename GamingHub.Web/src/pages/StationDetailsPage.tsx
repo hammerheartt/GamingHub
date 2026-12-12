@@ -31,7 +31,7 @@ export default function StationDetailsPage() {
 
     function handleReserve() {
         if (!user) return askLogin()
-        navigate(`/book?roomId=${roomId}&stationId=${stationId}`)
+        navigate(`/reserve?roomId=${roomId}&stationId=${stationId}`)
     }
 
     const isConsole = station.platform !== null
