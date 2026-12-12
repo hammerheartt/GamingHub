@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import {
     Gamepad2, Menu, X, Monitor, Disc3, CalendarCheck, CalendarPlus, Shield, LogIn, LogOut, User,
     MapPin, Phone, Mail, Clock, UserPlus,
@@ -13,7 +13,12 @@ export default function Layout() {
     const [open, setOpen] = useState(false)
     const [askLogin, setAskLogin] = useState(false)
     const navigate = useNavigate()
+    const { pathname } = useLocation()
 
+    useEffect(() => {
+        window.scrollTo(0, 0)
+    }, [pathname])
+    
     async function handleLogout() {
         await logout()
         navigate('/')

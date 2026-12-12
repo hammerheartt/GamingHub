@@ -4,19 +4,9 @@ import { Monitor, Gamepad2, ChevronLeft, ChevronRight } from 'lucide-react'
 import { apiPaged } from '../api/client'
 import type { Room } from '../api/types'
 import ErrorMessage from '../components/ErrorMessage'
-    
+import { roomImage } from '../utils/roomImage'
+
 const PAGE_SIZE = 3
-
-const ROOM_IMAGES: Record<number, string> = {
-    1: '/images/pc-room.jpg',
-    2: '/images/hero.jpg',
-    3: '/images/console-room.jpg',
-    4: '/images/ps5.jpg',
-}
-
-function roomImage(room: Room) {
-    return ROOM_IMAGES[room.id] ?? (room.type === 'Console' ? '/images/console-room.jpg' : '/images/pc-room.jpg')
-}
 
 export default function RoomsPage() {
     const [rooms, setRooms] = useState<Room[]>([])
