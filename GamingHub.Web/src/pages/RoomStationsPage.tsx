@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { ArrowLeft, Monitor, Gamepad2 } from 'lucide-react'
 import { api, apiPaged, ApiError } from '../api/client'
 import type { Room, Station } from '../api/types'
+import ErrorMessage from '../components/ErrorMessage'
 
 export default function RoomStationsPage() {
     const { roomId } = useParams()
@@ -22,12 +23,7 @@ export default function RoomStationsPage() {
     }, [roomId])
 
     if (loading) return null
-    if (error || !room) return (
-    <>
-        <Link to="/rooms" className="back-link"><ArrowLeft size={18} /> All rooms</Link>
-        <p className="form-error" role="alert">{error}</p>
-    </>
-)
+    if (error || !room) return <ErrorMessage message={error} backTo="/rooms" backLabel="All rooms" />
 
     return (
         <>

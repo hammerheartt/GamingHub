@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { Monitor, Gamepad2, ChevronLeft, ChevronRight } from 'lucide-react'
 import { apiPaged } from '../api/client'
 import type { Room } from '../api/types'
-
+import ErrorMessage from '../components/ErrorMessage'
+    
 const PAGE_SIZE = 3
 
 const ROOM_IMAGES: Record<number, string> = {
@@ -37,7 +38,7 @@ export default function RoomsPage() {
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
-    if (error) return <p className="form-error" role="alert">{error}</p>
+    if (error) return <ErrorMessage message={error} />
 
     return (
         <>

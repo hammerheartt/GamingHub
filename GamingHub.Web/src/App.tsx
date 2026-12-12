@@ -7,6 +7,7 @@ import RegisterPage from './pages/RegisterPage'
 import HomePage from './pages/HomePage'
 import RoomsPage from './pages/RoomsPage'
 import RoomStationsPage from './pages/RoomStationsPage'
+import ErrorMessage from './components/ErrorMessage'
 import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
@@ -21,13 +22,14 @@ export default function App() {
                 <Route path="register" element={<RegisterPage />} />
 
                 <Route element={<RequireAuth />}>
+                    <Route path="book" element={<ComingSoon title="Book a station" />} />
                     <Route path="reservations" element={<ComingSoon title="My reservations" />} />
                     <Route element={<RequireRole roles={['Admin']} />}>
                         <Route path="admin" element={<ComingSoon title="Admin" />} />
                     </Route>
                 </Route>
 
-                <Route path="*" element={<ComingSoon title="Page not found" />} />
+                <Route path="*" element={<ErrorMessage message="Page not found" />} />
             </Route>
         </Routes>
     )
