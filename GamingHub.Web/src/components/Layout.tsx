@@ -26,8 +26,8 @@ export default function Layout() {
         navigate('/')
     }
 
-    function handleBookNow() {
-        if (user) navigate('/book')
+    function handleReserveNow() {
+        if (user) navigate('/reserve')
         else setAskLogin(true)
     }
 
@@ -59,8 +59,8 @@ export default function Layout() {
                                 <span className="auth-placeholder" />
                             ) : (
                                 <>
-                                    <button className="btn btn-primary" onClick={handleBookNow}>
-                                        <CalendarPlus size={16} /> Book now
+                                    <button className="btn btn-primary" onClick={handleReserveNow}>
+                                        <CalendarPlus size={16} /> Reserve now
                                     </button>
                                     {user ? (
                                         <div className="user-chip">
@@ -87,7 +87,7 @@ export default function Layout() {
                 <div className="footer-inner">
                     <div>
                         <h3>GamingHub</h3>
-                        <p>PC and console gaming club. Book your station online and play with friends.</p>
+                        <p>PC and console gaming club. Reserve your station online and play with friends.</p>
                     </div>
                     <div>
                         <h3>Contact</h3>
@@ -108,7 +108,7 @@ export default function Layout() {
                 <div className="footer-bottom">© {new Date().getFullYear()} GamingHub</div>
             </footer>
 
-            <Modal open={askLogin} title="Log in to book" onClose={() => setAskLogin(false)}>
+            <Modal open={askLogin} title="Log in to reserve" onClose={() => setAskLogin(false)}>
                 <p className="muted">You need an account to reserve a station. It takes less than a minute.</p>
                 <div className="modal-actions">
                     <Link to="/login" className="btn btn-primary" onClick={() => setAskLogin(false)}>

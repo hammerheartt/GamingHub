@@ -11,8 +11,11 @@ export function roomImage(room: Pick<Room, 'id' | 'type'>) {
     return ROOM_IMAGES[room.id] ?? (room.type === 'Console' ? '/images/console-room.jpg' : '/images/pc-room.jpg')
 }
 
-export function stationImage(st: Pick<Station, 'platform'>) {
+export function stationImage(st: Pick<Station, 'platform' | 'gpu'>) {
     if (st.platform === 'Playstation') return '/images/ps5.jpg'
     if (st.platform === 'Xbox') return '/images/xbox.jpg'
+    const gpu = st.gpu?.toLowerCase() ?? ''
+    if (gpu.includes('radeon') || gpu.includes('amd') || gpu.includes('rx ')) return '/images/pc-amd.jpg'
+    if (gpu.includes('rtx') || gpu.includes('gtx') || gpu.includes('nvidia')) return '/images/pc-nvidia.jpg'
     return '/images/pc-room.jpg'
 }

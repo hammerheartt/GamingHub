@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { ArrowLeft, Monitor, Gamepad2, Users, Disc3, Cpu } from 'lucide-react'
+import { Link, useNavigate, useOutletContext, useParams } from 'react-router'
+import { ArrowLeft, Monitor, Gamepad2, Users, Disc3, Cpu, CalendarPlus } from 'lucide-react'
+import { useAuth } from '../auth/AuthContext'
+import type { LayoutContext } from '../components/Layout'
 import { api, ApiError } from '../api/client'
 import type { RoomDetails, Station } from '../api/types'
 import ErrorMessage from '../components/ErrorMessage'
@@ -13,6 +15,9 @@ function stationSpec(st: Station) {
 
 export default function RoomDetailsPage() {
     const { roomId } = useParams()
+    const { user } = useAuth()
+    const { askLogin } = useOutletContext<LayoutContext>()
+    const navigate = useNavigate()
     const [room, setRoom] = useState<RoomDetails | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
@@ -26,7 +31,10 @@ export default function RoomDetailsPage() {
 
     if (loading) return null
     if (error || !room) return <ErrorMessage message={error} backTo="/rooms" backLabel="All rooms" />
-
+    function handleReserve() {
+        if (!user) return askLogin()
+        navigate(`/book?roomId=${roomId}`)
+    }
     const TypeIcon = room.type === 'Console' ? Gamepad2 : Monitor
 
     return (
@@ -45,6 +53,13 @@ export default function RoomDetailsPage() {
                         <div><dt>Stations</dt><dd>{room.stationCount}</dd></div>
                         <div><dt>Available</dt><dd>{room.activeStationCount}</dd></div>
                     </dl>
+                    {room.activeStationCount > 0 ? (
+                        <button className="btn btn-primary btn-lg" onClick={handleReserve}>
+                            <CalendarPlus size={18} /> Reserve in this room
+                        </button>
+                    ) : (
+                        <p className="form-error">No stations available in this room right now.</p>
+                    )}
                 </div>
             </section>
 
