@@ -5,6 +5,7 @@ export type AuthState = {
     user: CurrentUser | null
     loading: boolean
     login: (userName: string, password: string) => Promise<void>
+    register: (userName: string, email: string, password: string) => Promise<void>
     logout: () => Promise<void>
 }
 

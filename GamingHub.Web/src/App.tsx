@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import RequireAuth from './components/RequireAuth'
 import RequireRole from './components/RequireRole'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 import HomePage from './pages/HomePage'
 import ComingSoon from './pages/ComingSoon'
 
@@ -12,8 +14,8 @@ export default function App() {
                 <Route index element={<HomePage />} />
                 <Route path="rooms" element={<ComingSoon title="Rooms" />} />
                 <Route path="games" element={<ComingSoon title="Games" />} />
-                <Route path="login" element={<ComingSoon title="Login" />} />
-                <Route path="register" element={<ComingSoon title="Register" />} />
+                <Route path="login" element={<LoginPage />} />
+                <Route path="register" element={<RegisterPage />} />
 
                 <Route element={<RequireAuth />}>
                     <Route path="reservations" element={<ComingSoon title="My reservations" />} />

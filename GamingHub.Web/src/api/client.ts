@@ -97,6 +97,10 @@ export async function login(userName: string, password: string): Promise<string>
     return data.accessToken
 }
 
+export async function register(userName: string, email: string, password: string): Promise<void> {
+    await api('/auth/register', { method: 'POST', body: { userName, email, password }});
+}
+
 export async function restoreSession(): Promise<string | null> {
     return (await refresh()) ? accessToken : null
 }
