@@ -30,6 +30,8 @@ namespace GamingHub.Api.Controllers
         private readonly IMapper _mapper;
         private readonly LinkGenerator _linkGenerator;
 
+        private const int MaxActiveReservationsPerUser = 2;
+
         public ReservationsController(IRoomsRepository roomsRepository, IStationsRepository stationsRepository, 
                                       IReservationsRepository reservationsRepository, IMapper mapper, LinkGenerator linkGenerator)
         {
@@ -104,6 +106,9 @@ namespace GamingHub.Api.Controllers
 
             if (!station.IsActive)
                 return Problem(detail: "This station is not active and cannot be reserved.", statusCode: 409);
+
+            if (!IsUserAdmin() && await _reservationsRepository.CountActiveForUser(CurrentUserId()) >= MaxActiveReservationsPerUser)
+                return Problem(detail: $"You can have at most {MaxActiveReservationsPerUser} active reservations. Cancel one or wait until it finishes.", statusCode: 409);
 
             if (await _reservationsRepository.HasOverlap(stationId, start, end))
                 return Problem(detail: "The station is already reserved for this time.", statusCode: 409);

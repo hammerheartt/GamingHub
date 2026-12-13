@@ -15,6 +15,7 @@ namespace GamingHub.Api.Repositories
         Task<Reservation> Create(Reservation reservation);
         Task<Reservation> Update(Reservation reservation);
         Task Delete(Reservation reservation);
+        Task<int> CountActiveForUser(string userId);
     }
 
     public class ReservationsRepository : IReservationsRepository
@@ -84,6 +85,13 @@ namespace GamingHub.Api.Repositories
         {
             _db.Reservations.Remove(reservation);
             await _db.SaveChangesAsync();
+        }
+
+        public async Task<int> CountActiveForUser(string userId)
+        {
+            return await _db.Reservations.CountAsync(o =>
+                o.UserId == userId &&
+                (o.Status == ReservationStatus.Upcoming || o.Status == ReservationStatus.Started));
         }
     }
 }
