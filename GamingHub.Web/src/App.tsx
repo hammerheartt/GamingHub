@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import RequireAuth from './components/RequireAuth'
 import RequireRole from './components/RequireRole'
@@ -12,6 +12,8 @@ import ReservePage from './pages/ReservePage'
 import MyReservationsPage from './pages/MyReservationsPage'
 import RequireMember from './components/RequireMember'
 import GamesPage from './pages/GamesPage'
+import AdminLayout from './pages/admin/AdminLayout'
+import AdminRoomsPage from './pages/admin/AdminRoomsPage'
 import ErrorMessage from './components/ErrorMessage'
 import ComingSoon from './pages/ComingSoon'
 
@@ -34,7 +36,13 @@ export default function App() {
 
                 <Route element={<RequireAuth />}>
                     <Route element={<RequireRole roles={['Admin']} />}>
-                        <Route path="admin" element={<ComingSoon title="Admin" />} />
+                        <Route path="admin" element={<AdminLayout />}>
+                            <Route index element={<Navigate to="rooms" replace />} />
+                            <Route path="rooms" element={<AdminRoomsPage />} />
+                            <Route path="rooms/:roomId" element={<ComingSoon title="Stations" />} />
+                            <Route path="games" element={<ComingSoon title="Games" />} />
+                            <Route path="reservations" element={<ComingSoon title="Reservations" />} />
+                        </Route>
                     </Route>
                 </Route>
 

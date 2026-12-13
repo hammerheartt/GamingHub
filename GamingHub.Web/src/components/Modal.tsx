@@ -6,9 +6,10 @@ type Props = {
     title: string
     onClose: () => void
     children: ReactNode
+    wide?: boolean
 }
 
-export default function Modal({ open, title, onClose, children }: Props) {
+export default function Modal({ open, title, onClose, children, wide }: Props) {
     const ref = useRef<HTMLDialogElement>(null)
     const titleId = useId()
 
@@ -22,7 +23,7 @@ export default function Modal({ open, title, onClose, children }: Props) {
     return (
         <dialog
             ref={ref}
-            className="modal"
+            className={wide ? 'modal modal-wide' : 'modal'}
             aria-labelledby={titleId}
             onClose={onClose}
             onClick={e => { if (e.target === ref.current) onClose() }}
