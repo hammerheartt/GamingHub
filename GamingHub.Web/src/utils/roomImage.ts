@@ -3,8 +3,10 @@ import type { Room, Station } from '../api/types'
 const ROOM_IMAGES: Record<number, string> = {
     1: '/images/pc-room.jpg',
     2: '/images/hero.jpg',
-    3: '/images/console-room.jpg',
-    4: '/images/ps5.jpg',
+    3: '/images/sofa-lounge.jpg',
+    4: '/images/private-room.jpg',
+    5: '/images/pc-neon.jpg',
+    6: '/images/pc-arena-2.jpg',
 }
 
 export function roomImage(room: Pick<Room, 'id' | 'type'>) {

@@ -9,6 +9,7 @@ import RoomsPage from './pages/RoomsPage'
 import RoomDetailsPage from './pages/RoomDetailsPage'
 import StationDetailsPage from './pages/StationDetailsPage'
 import ReservePage from './pages/ReservePage'
+import MyReservationsPage from './pages/MyReservationsPage'
 import ErrorMessage from './components/ErrorMessage'
 import ComingSoon from './pages/ComingSoon'
 
@@ -26,7 +27,7 @@ export default function App() {
 
                 <Route element={<RequireAuth />}>
                     <Route path="reserve" element={<ReservePage />} />
-                    <Route path="reservations" element={<ComingSoon title="My reservations" />} />
+                    <Route path="reservations" element={<MyReservationsPage />} />
                     <Route element={<RequireRole roles={['Admin']} />}>
                         <Route path="admin" element={<ComingSoon title="Admin" />} />
                     </Route>

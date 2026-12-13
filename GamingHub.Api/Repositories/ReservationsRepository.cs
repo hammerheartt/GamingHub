@@ -34,7 +34,7 @@ namespace GamingHub.Api.Repositories
         public async Task<PagedList<Reservation>> GetFiltered(DateOnly? date, ReservationStatus? status, int? roomId, 
                                                               string? userId, SearchParameters searchParameters)
         {
-            var query = _db.Reservations.AsQueryable();
+            var query = _db.Reservations.Include(o => o.Station).ThenInclude(s => s.Room).AsQueryable();
 
             if (date != null)
             {
@@ -53,7 +53,8 @@ namespace GamingHub.Api.Repositories
 
         public async Task<Reservation?> Get(int stationId, int reservationId)
         {
-            return await _db.Reservations.FirstOrDefaultAsync(o => o.StationId == stationId && o.Id == reservationId);
+            return await _db.Reservations.Include(o => o.Station).ThenInclude(s => s.Room)
+                             .FirstOrDefaultAsync(o => o.StationId == stationId && o.Id == reservationId);
         }
 
         public async Task<bool> HasOverlap(int stationId, DateTimeOffset start, DateTimeOffset end, int? excludeReservationId = null)

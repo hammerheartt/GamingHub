@@ -19,7 +19,10 @@ namespace GamingHub.Api.Data
             CreateMap<CreateStationDto, Station>().ForMember(d => d.IsActive, o => o.MapFrom(s => s.IsActive ?? true));
             CreateMap<UpdateStationDto, Station>().ForMember(d => d.IsActive, o => o.MapFrom(s => s.IsActive ?? true));
 
-            CreateMap<Reservation, ReservationDto>();
+            CreateMap<Reservation, ReservationDto>()
+                .ForCtorParam(nameof(ReservationDto.RoomId), o => o.MapFrom(s => s.Station.RoomId))
+                .ForCtorParam(nameof(ReservationDto.StationName), o => o.MapFrom(s => s.Station.Name))
+                .ForCtorParam(nameof(ReservationDto.RoomName), o => o.MapFrom(s => s.Station.Room.Name));
 
             CreateMap<Game, GameDto>();
             CreateMap<CreateGameDto, Game>();
