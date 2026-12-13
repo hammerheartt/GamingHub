@@ -16,6 +16,7 @@ export default function Layout() {
     const [askLogin, setAskLogin] = useState(false)
     const navigate = useNavigate()
     const { pathname } = useLocation()
+    const isAdmin = hasRole(user, 'Admin')
 
     useEffect(() => {
         window.scrollTo(0, 0)
@@ -51,17 +52,21 @@ export default function Layout() {
                     <nav className={open ? 'nav open' : 'nav'} onClick={() => setOpen(false)}>
                         <NavLink to="/rooms"><Monitor size={18} /> Rooms</NavLink>
                         <NavLink to="/games"><Disc3 size={18} /> Games</NavLink>
-                        {user && <NavLink to="/reservations"><CalendarCheck size={18} /> My reservations</NavLink>}
-                        {hasRole(user, 'Admin') && <NavLink to="/admin"><Shield size={18} /> Admin</NavLink>}
+                        {user && !isAdmin && <NavLink to="/reservations"><CalendarCheck size={18} /> My reservations</NavLink>}
+                        {isAdmin && <NavLink to="/admin"><Shield size={18} /> Admin</NavLink>}
 
                         <div className="auth">
                             {loading ? (
                                 <span className="auth-placeholder" />
                             ) : (
                                 <>
-                                    <button className="btn btn-primary" onClick={handleReserveNow}>
-                                        <CalendarPlus size={16} /> Reserve now
-                                    </button>
+                                    {isAdmin ? (
+                                        <Link to="/admin" className="btn btn-primary"><Shield size={16} /> Admin panel</Link>
+                                    ) : (
+                                        <button className="btn btn-primary" onClick={handleReserveNow}>
+                                            <CalendarPlus size={16} /> Reserve now
+                                        </button>
+                                    )}
                                     {user ? (
                                         <div className="user-chip">
                                             <span className="user-chip-name"><User size={16} /> {user.userName}</span>

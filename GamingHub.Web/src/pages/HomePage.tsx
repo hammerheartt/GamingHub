@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Monitor, Gamepad2, CalendarClock } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
+import { hasRole } from '../auth/jwt'
 
 export default function HomePage() {
     const { user } = useAuth()
@@ -13,9 +14,11 @@ export default function HomePage() {
                     <p>High-end PCs and PlayStation consoles. Pick a station, choose a time, and it's yours.</p>
                     <div className="hero-actions">
                         <Link to="/rooms" className="btn btn-primary">Browse rooms</Link>
-                        {user
-                            ? <Link to="/reservations" className="btn btn-outline">My reservations</Link>
-                            : <Link to="/register" className="btn btn-outline">Create account</Link>}
+                        {!user
+                            ? <Link to="/register" className="btn btn-outline">Create account</Link>
+                            : hasRole(user, 'Admin')
+                                ? <Link to="/admin" className="btn btn-outline">Admin panel</Link>
+                                : <Link to="/reservations" className="btn btn-outline">My reservations</Link>}
                     </div>
                 </div>
                 <img src="/images/hero.jpg" alt="Gaming club with PC stations and neon lights" />

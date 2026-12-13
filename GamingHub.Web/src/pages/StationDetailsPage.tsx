@@ -4,6 +4,7 @@ import { ArrowLeft, CalendarPlus, Cpu, Gamepad2, Disc3, Clock } from 'lucide-rea
 import { api, ApiError } from '../api/client'
 import type { StationDetails } from '../api/types'
 import { useAuth } from '../auth/AuthContext'
+import { hasRole } from '../auth/jwt'
 import ErrorMessage from '../components/ErrorMessage'
 import type { LayoutContext } from '../components/Layout'
 import { stationImage } from '../utils/roomImage'
@@ -58,12 +59,14 @@ export default function StationDetailsPage() {
                         ))}
                     </dl>
 
-                    {station.isActive ? (
-                        <button className="btn btn-primary btn-lg" onClick={handleReserve}>
-                            <CalendarPlus size={18} /> Reserve this station
-                        </button>
-                    ) : (
-                        <p className="form-error">This station is currently unavailable.</p>
+                    {!hasRole(user, 'Admin') && (
+                        station.isActive ? (
+                            <button className="btn btn-primary btn-lg" onClick={handleReserve}>
+                                <CalendarPlus size={18} /> Reserve this station
+                            </button>
+                        ) : (
+                            <p className="form-error">This station is currently unavailable.</p>
+                        )
                     )}
                 </div>
             </section>

@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext'
 import type { LayoutContext } from '../components/Layout'
 import { api, ApiError } from '../api/client'
 import type { RoomDetails, Station } from '../api/types'
+import { hasRole } from '../auth/jwt'
 import ErrorMessage from '../components/ErrorMessage'
 import { roomImage } from '../utils/roomImage'
 
@@ -53,12 +54,14 @@ export default function RoomDetailsPage() {
                         <div><dt>Stations</dt><dd>{room.stationCount}</dd></div>
                         <div><dt>Available</dt><dd>{room.activeStationCount}</dd></div>
                     </dl>
-                    {room.activeStationCount > 0 ? (
-                        <button className="btn btn-primary btn-lg" onClick={handleReserve}>
-                            <CalendarPlus size={18} /> Reserve in this room
-                        </button>
-                    ) : (
-                        <p className="form-error">No stations available in this room right now.</p>
+                    {!hasRole(user, 'Admin') && (
+                        room.activeStationCount > 0 ? (
+                            <button className="btn btn-primary btn-lg" onClick={handleReserve}>
+                                <CalendarPlus size={18} /> Reserve in this room
+                            </button>
+                        ) : (
+                            <p className="form-error">No stations available in this room right now.</p>
+                        )
                     )}
                 </div>
             </section>
