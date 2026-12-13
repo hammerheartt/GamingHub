@@ -1,5 +1,5 @@
 export type RoomType = 'PC' | 'Console'
-export type StationPlatform = 'Playstation' | 'Xbox'
+export type StationPlatform = 'PlayStation' | 'Xbox'
 export type ReservationStatus = 'Upcoming' | 'Started' | 'Finished' | 'Cancelled' | 'NoShow'
 
 export const RESERVATION_STATUSES: ReservationStatus[] = ['Upcoming', 'Started', 'Finished', 'Cancelled', 'NoShow']

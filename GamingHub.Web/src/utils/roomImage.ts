@@ -14,7 +14,7 @@ export function roomImage(room: Pick<Room, 'id' | 'type'>) {
 }
 
 export function stationImage(st: Pick<Station, 'platform' | 'gpu'>) {
-    if (st.platform === 'Playstation') return '/images/ps5.jpg'
+    if (st.platform === 'PlayStation') return '/images/ps5.jpg'
     if (st.platform === 'Xbox') return '/images/xbox.jpg'
     const gpu = st.gpu?.toLowerCase() ?? ''
     if (gpu.includes('radeon') || gpu.includes('amd') || gpu.includes('rx ')) return '/images/pc-amd.jpg'

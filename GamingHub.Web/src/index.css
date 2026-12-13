@@ -334,6 +334,38 @@ a { color: var(--accent); }
   .btn-danger-ghost { margin-left: 0; }
 }
 
+/* ---------- games ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.filters { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 8px; }
+.search-field { position: relative; }
+.search-field input { padding-left: 40px; width: 100%; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.result-count { margin: 0 0 16px; min-height: 1.5em; }
+
+.game-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: 1fr; transition: opacity 0.2s; }
+.game-grid.is-loading { opacity: 0.5; }
+.game-card {
+  display: flex; gap: 14px; padding: 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color 0.2s, transform 0.2s;
+  animation: fade-in 0.3s ease;
+}
+.game-icon { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+.game-body { display: grid; gap: 6px; min-width: 0; }
+.game-body h2 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.game-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; color: var(--muted); font-size: 0.9rem; }
+.game-meta div { display: flex; align-items: center; gap: 4px; }
+.game-meta dd { margin: 0; }
+
+@media (min-width: 640px) {
+  .filters { grid-template-columns: 1fr 220px auto; align-items: center; }
+  .game-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .game-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* ---------- animations ---------- */
 @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes slide-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
@@ -380,6 +412,7 @@ a { color: var(--accent); }
   .btn-danger:hover { box-shadow: 0 0 20px rgba(251, 113, 133, 0.45); }
   .btn-danger-ghost:hover { background: rgba(251, 113, 133, 0.12); }
   .res-station:hover { color: var(--accent); }
+  .game-card:hover { border-color: rgba(34, 211, 238, 0.5); transform: translateY(-2px); }
 }
 
 .btn:active, .tile:active, .card-link:active, .pager-btn:active:not(:disabled) { transform: scale(0.97); }

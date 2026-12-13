@@ -11,6 +11,7 @@ import StationDetailsPage from './pages/StationDetailsPage'
 import ReservePage from './pages/ReservePage'
 import MyReservationsPage from './pages/MyReservationsPage'
 import RequireMember from './components/RequireMember'
+import GamesPage from './pages/GamesPage'
 import ErrorMessage from './components/ErrorMessage'
 import ComingSoon from './pages/ComingSoon'
 
@@ -22,7 +23,7 @@ export default function App() {
                 <Route path="rooms" element={<RoomsPage />} />
                 <Route path="rooms/:roomId" element={<RoomDetailsPage />} />
                 <Route path="rooms/:roomId/stations/:stationId" element={<StationDetailsPage />} />
-                <Route path="games" element={<ComingSoon title="Games" />} />
+                <Route path="games" element={<GamesPage />} />
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
 
