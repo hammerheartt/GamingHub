@@ -53,7 +53,6 @@ export default function Layout() {
                         <NavLink to="/rooms"><Monitor size={18} /> Rooms</NavLink>
                         <NavLink to="/games"><Disc3 size={18} /> Games</NavLink>
                         {user && !isAdmin && <NavLink to="/reservations"><CalendarCheck size={18} /> My reservations</NavLink>}
-                        {isAdmin && <NavLink to="/admin"><Shield size={18} /> Admin</NavLink>}
 
                         <div className="auth">
                             {loading ? (

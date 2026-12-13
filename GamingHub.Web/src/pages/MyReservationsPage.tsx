@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { CalendarPlus, ChevronLeft, ChevronRight, Clock, MapPin, XCircle } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Clock, MapPin, XCircle } from 'lucide-react'
 import { api, apiPaged, ApiError } from '../api/client'
 import type { Reservation } from '../api/types'
 import ErrorMessage from '../components/ErrorMessage'
@@ -16,7 +16,7 @@ const byStart = (a: Reservation, b: Reservation) => new Date(a.startTime).getTim
 async function loadAllReservations() {
     const first = await apiPaged<Reservation>('/reservations?pageSize=50&pageNumber=1')
     const rest = await Promise.all(
-        Array.from({ length: first.meta.totalPages - 1 }, (_, i) =>
+        Array.from({ length: Math.max(0, first.meta.totalPages - 1) }, (_, i) =>
             apiPaged<Reservation>(`/reservations?pageSize=50&pageNumber=${i + 2}`)))
     return [first, ...rest].flatMap(p => p.items)
 }
@@ -104,10 +104,7 @@ export default function MyReservationsPage() {
 
     return (
         <>
-            <div className="page-head">
-                <h1>My reservations</h1>
-                <Link to="/reserve" className="btn btn-primary"><CalendarPlus size={16} /> New reservation</Link>
-            </div>
+            <h1>My reservations</h1>
 
             <div className="tabs" role="tablist">
                 <button role="tab" aria-selected={tab === 'upcoming'} className={tab === 'upcoming' ? 'tab active' : 'tab'}

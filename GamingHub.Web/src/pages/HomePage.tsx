@@ -10,8 +10,8 @@ export default function HomePage() {
         <>
             <section className="hero">
                 <div>
-                    <h1>GamingHub - PC and console club in Vilnius</h1>
-                    <p>High-end PCs and PlayStation consoles. Pick a station, choose a time, and it's yours.</p>
+                    <h1>GamingHub — PC and console club in Vilnius</h1>
+                    <p>High-end PCs, PS and Xbox. Pick a station, choose a time, and it's yours.</p>
                     <div className="hero-actions">
                         <Link to="/rooms" className="btn btn-primary">Browse rooms</Link>
                         {!user
