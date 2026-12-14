@@ -109,3 +109,12 @@ export async function logout(): Promise<void> {
     await api<void>('/auth/logout', { method: 'POST' }).catch(() => {})
     accessToken = null
 }
+
+export async function apiAll<T>(path: string): Promise<T[]> {
+    const sep = path.includes('?') ? '&' : '?'
+    const first = await apiPaged<T>(`${path}${sep}pageSize=50&pageNumber=1`)
+    const rest = await Promise.all(
+        Array.from({ length: Math.max(0, first.meta.totalPages - 1) }, (_, i) =>
+            apiPaged<T>(`${path}${sep}pageSize=50&pageNumber=${i + 2}`)))
+    return [first, ...rest].flatMap(p => p.items)
+}

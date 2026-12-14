@@ -426,6 +426,7 @@ a { color: var(--accent); }
 .check-chip input { position: absolute; opacity: 0; pointer-events: none; }
 .check-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .check-chip:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.admin-search { margin-bottom: 16px; max-width: 360px; }
 
 @media (max-width: 767px) {
   .admin-table thead { display: none; }

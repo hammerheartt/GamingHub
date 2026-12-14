@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, Plus, Pencil, Trash2, Cpu, Gamepad2, Disc3 } from 'lucide-react'
-import { api, apiPaged, ApiError } from '../../api/client'
+import { api, apiPaged, apiAll, ApiError } from '../../api/client'
 import type { Game, RoomDetails, Station, StationPlatform } from '../../api/types'
 import Modal from '../../components/Modal'
 import ConfirmDialog from '../../components/ConfirmDialog'
@@ -201,9 +201,9 @@ export default function AdminRoomStationsPage() {
     useEffect(() => {
         Promise.all([
             api<RoomDetails>(`/rooms/${roomId}/details`),
-            apiPaged<Game>('/games?pageSize=50'),
+            apiAll<Game>('/games?pageSize=50'),
         ])
-            .then(([r, g]) => { setRoom(r); setStations(r.stations); setAllGames(g.items) })
+            .then(([r, g]) => { setRoom(r); setStations(r.stations); setAllGames(g) })
             .catch(e => setError(e instanceof ApiError && e.status === 404 ? 'Room not found' : 'Could not load the room'))
             .finally(() => setLoading(false))
     }, [roomId])
