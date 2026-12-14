@@ -201,7 +201,7 @@ export default function AdminRoomStationsPage() {
     useEffect(() => {
         Promise.all([
             api<RoomDetails>(`/rooms/${roomId}/details`),
-            apiAll<Game>('/games?pageSize=50'),
+            apiAll<Game>('/games'),
         ])
             .then(([r, g]) => { setRoom(r); setStations(r.stations); setAllGames(g) })
             .catch(e => setError(e instanceof ApiError && e.status === 404 ? 'Room not found' : 'Could not load the room'))

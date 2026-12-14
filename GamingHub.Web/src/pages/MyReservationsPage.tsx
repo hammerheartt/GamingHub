@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { ChevronLeft, ChevronRight, Clock, MapPin, XCircle } from 'lucide-react'
-import { api, apiPaged, ApiError } from '../api/client'
+import { api, apiAll, ApiError } from '../api/client'
 import type { Reservation } from '../api/types'
 import ErrorMessage from '../components/ErrorMessage'
 import Modal from '../components/Modal'
@@ -12,14 +12,6 @@ const HISTORY_PAGE_SIZE = 5
 
 const isActive = (r: Reservation) => r.status === 'Upcoming' || r.status === 'Started'
 const byStart = (a: Reservation, b: Reservation) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime()
-
-async function loadAllReservations() {
-    const first = await apiPaged<Reservation>('/reservations?pageSize=50&pageNumber=1')
-    const rest = await Promise.all(
-        Array.from({ length: Math.max(0, first.meta.totalPages - 1) }, (_, i) =>
-            apiPaged<Reservation>(`/reservations?pageSize=50&pageNumber=${i + 2}`)))
-    return [first, ...rest].flatMap(p => p.items)
-}
 
 function ReservationCard({ r, onCancel }: { r: Reservation; onCancel?: (r: Reservation) => void }) {
     const { day, time } = formatSlot(r.startTime, r.endTime)
@@ -61,7 +53,7 @@ export default function MyReservationsPage() {
     const [cancelError, setCancelError] = useState('')
 
     useEffect(() => {
-        loadAllReservations()
+        apiAll<Reservation>('/reservations')
             .then(setItems)
             .catch(() => setError('Could not load your reservations'))
             .finally(() => setLoading(false))
