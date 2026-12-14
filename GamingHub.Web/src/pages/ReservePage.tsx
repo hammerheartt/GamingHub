@@ -39,7 +39,9 @@ export default function ReservePage() {
     const [created, setCreated] = useState<Reservation | null>(null)
 
     useEffect(() => {
-        apiPaged<Room>('/rooms?pageSize=50').then(res => setRooms(res.items))
+        apiPaged<Room>('/rooms?pageSize=50')
+            .then(res => setRooms(res.items))
+            .catch(() => setErrors(['Could not load rooms.']))
     }, [])
 
     useEffect(() => {
@@ -47,6 +49,7 @@ export default function ReservePage() {
         let ignore = false
         api<RoomDetails>(`/rooms/${roomId}/details`)
             .then(r => { if (!ignore) setStations(r.stations.filter(s => s.isActive)) })
+            .catch(() => { if (!ignore) setErrors(['Could not load stations for this room.']) })
         return () => { ignore = true }
     }, [roomId])
 
@@ -118,6 +121,10 @@ export default function ReservePage() {
                 body: { startTime: new Date(startMs).toISOString(), endTime: new Date(endMs).toISOString() },
             })
             setCreated(res)
+            setBooked(b => [...b, { startTime: res.startTime, endTime: res.endTime }])
+            setStart('')
+            setEnd('')
+            setAgree(false)
         } catch (err) {
             if (err instanceof ApiError) {
                 setErrors(err.errors ? Object.values(err.errors).flat() : [err.message])

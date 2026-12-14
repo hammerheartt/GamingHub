@@ -24,7 +24,7 @@ export default function Modal({ open, title, onClose, children, wide }: Props) {
         <dialog
             ref={ref}
             className={wide ? 'modal modal-wide' : 'modal'}
-            aria-labelledby={titleId}
+            aria-labelledby={title ? titleId : undefined}
             onClose={onClose}
             onClick={e => { if (e.target === ref.current) onClose() }}
         >

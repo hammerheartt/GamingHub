@@ -58,6 +58,7 @@ export default function AdminReservationsPage() {
                 setItems(res.items)
                 setTotal(res.meta.totalCount)
                 setTotalPages(Math.max(1, res.meta.totalPages))
+                if (page > 1 && res.items.length === 0) setPage(p => p - 1)
             })
             .catch(err => { if (!ignore) setActionError(errorMessages(err)[0]) })
             .finally(() => { if (!ignore) setLoading(false) })

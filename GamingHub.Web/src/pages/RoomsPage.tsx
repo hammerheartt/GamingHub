@@ -17,7 +17,7 @@ export default function RoomsPage() {
 
     useEffect(() => {
         apiPaged<Room>(`/rooms?pageNumber=${page}&pageSize=${PAGE_SIZE}`)
-            .then(res => { setRooms(res.items); setTotalPages(res.meta.totalPages) })
+            .then(res => { setRooms(res.items); setTotalPages(Math.max(1, res.meta.totalPages)) })
             .catch(() => setError('Could not load rooms'))
             .finally(() => setLoading(false))
     }, [page])

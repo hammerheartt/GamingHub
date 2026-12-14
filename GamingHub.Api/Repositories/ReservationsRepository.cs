@@ -78,7 +78,6 @@ namespace GamingHub.Api.Repositories
 
         public async Task<Reservation> Update(Reservation reservation)
         {
-            _db.Reservations.Update(reservation);
             await _db.SaveChangesAsync();
             return reservation;
         }
