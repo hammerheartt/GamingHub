@@ -16,8 +16,8 @@ import AdminLayout from './pages/admin/AdminLayout'
 import AdminRoomsPage from './pages/admin/AdminRoomsPage'
 import AdminRoomStationsPage from './pages/admin/AdminRoomStationsPage'
 import AdminGamesPage from './pages/admin/AdminGamesPage'
+import AdminReservationsPage from './pages/admin/AdminReservationsPage'
 import ErrorMessage from './components/ErrorMessage'
-import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
     return (
@@ -43,7 +43,7 @@ export default function App() {
                             <Route path="rooms" element={<AdminRoomsPage />} />
                             <Route path="rooms/:roomId" element={<AdminRoomStationsPage />} />
                             <Route path="games" element={<AdminGamesPage />} />
-                            <Route path="reservations" element={<ComingSoon title="Reservations" />} />
+                            <Route path="reservations" element={<AdminReservationsPage />} />
                         </Route>
                     </Route>
                 </Route>

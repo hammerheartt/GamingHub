@@ -28,14 +28,15 @@ namespace GamingHub.Api.Repositories
             var query = _db.Reservations.Where(o => o.StationId == stationId);
             if (userId != null) { query = query.Where(o => o.UserId == userId); }
 
-            return await PagedList<Reservation>.CreateAsync(query.OrderBy(o => o.StartTime), 
+            return await PagedList<Reservation>.CreateAsync(query.OrderBy(o => o.StartTime),
                                                             searchParameters.PageNumber!.Value, searchParameters.PageSize!.Value);
         }
 
-        public async Task<PagedList<Reservation>> GetFiltered(DateOnly? date, ReservationStatus? status, int? roomId, 
-                                                              string? userId, SearchParameters searchParameters)
+        public async Task<PagedList<Reservation>> GetFiltered(DateOnly? date, ReservationStatus? status, int? roomId,
+                                                      string? userId, SearchParameters searchParameters)
         {
-            var query = _db.Reservations.Include(o => o.Station).ThenInclude(s => s.Room).AsQueryable();
+            var query = _db.Reservations.Include(o => o.Station).ThenInclude(s => s.Room)
+                                        .Include(o => o.User).AsQueryable();
 
             if (date != null)
             {
@@ -55,7 +56,8 @@ namespace GamingHub.Api.Repositories
         public async Task<Reservation?> Get(int stationId, int reservationId)
         {
             return await _db.Reservations.Include(o => o.Station).ThenInclude(s => s.Room)
-                             .FirstOrDefaultAsync(o => o.StationId == stationId && o.Id == reservationId);
+                                         .Include(o => o.User)
+                                         .FirstOrDefaultAsync(o => o.StationId == stationId && o.Id == reservationId);
         }
 
         public async Task<bool> HasOverlap(int stationId, DateTimeOffset start, DateTimeOffset end, int? excludeReservationId = null)

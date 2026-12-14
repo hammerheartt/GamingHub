@@ -43,6 +43,7 @@ export type StationDetails = Omit<Station, 'roomId'> & {
 
 export type Reservation = {
     id: number
+    userName: string | null
     stationId: number
     roomId: number
     stationName: string | null
