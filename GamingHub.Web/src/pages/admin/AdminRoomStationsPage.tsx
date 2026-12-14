@@ -35,6 +35,7 @@ function StationForm({ roomId, isPc, station, allGames, onSaved, onCancel }: For
     const [gamesLoading, setGamesLoading] = useState(station !== null)
     const [errors, setErrors] = useState<string[]>([])
     const [saving, setSaving] = useState(false)
+    const [createdId, setCreatedId] = useState<number | null>(null)
 
     useEffect(() => {
         if (!station) return
@@ -77,9 +78,11 @@ function StationForm({ roomId, isPc, station, allGames, onSaved, onCancel }: For
         }
 
         try {
-            const saved = station
-                ? await api<Station>(`/rooms/${roomId}/stations/${station.id}`, { method: 'PUT', body })
+            const existingId = station?.id ?? createdId
+            const saved = existingId
+                ? await api<Station>(`/rooms/${roomId}/stations/${existingId}`, { method: 'PUT', body })
                 : await api<Station>(`/rooms/${roomId}/stations`, { method: 'POST', body })
+            if (!existingId) setCreatedId(saved.id)
 
             const toInstall = [...installed].filter(id => !initial.has(id))
             const toRemove = [...initial].filter(id => !installed.has(id))
@@ -193,7 +196,7 @@ export default function AdminRoomStationsPage() {
     const [allGames, setAllGames] = useState<Game[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
-
+    
     const [formOpen, setFormOpen] = useState(false)
     const [editing, setEditing] = useState<Station | null>(null)
     const [toDelete, setToDelete] = useState<Station | null>(null)
