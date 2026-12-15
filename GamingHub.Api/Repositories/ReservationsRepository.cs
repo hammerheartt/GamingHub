@@ -15,6 +15,7 @@ namespace GamingHub.Api.Repositories
         Task<Reservation> Create(Reservation reservation);
         Task<Reservation> Update(Reservation reservation);
         Task Delete(Reservation reservation);
+        Task<int> CountActiveForUser(string userId);
     }
 
     public class ReservationsRepository : IReservationsRepository
@@ -27,14 +28,15 @@ namespace GamingHub.Api.Repositories
             var query = _db.Reservations.Where(o => o.StationId == stationId);
             if (userId != null) { query = query.Where(o => o.UserId == userId); }
 
-            return await PagedList<Reservation>.CreateAsync(query.OrderBy(o => o.StartTime), 
+            return await PagedList<Reservation>.CreateAsync(query.OrderBy(o => o.StartTime),
                                                             searchParameters.PageNumber!.Value, searchParameters.PageSize!.Value);
         }
 
-        public async Task<PagedList<Reservation>> GetFiltered(DateOnly? date, ReservationStatus? status, int? roomId, 
-                                                              string? userId, SearchParameters searchParameters)
+        public async Task<PagedList<Reservation>> GetFiltered(DateOnly? date, ReservationStatus? status, int? roomId,
+                                                      string? userId, SearchParameters searchParameters)
         {
-            var query = _db.Reservations.AsQueryable();
+            var query = _db.Reservations.Include(o => o.Station).ThenInclude(s => s.Room)
+                                        .Include(o => o.User).AsQueryable();
 
             if (date != null)
             {
@@ -53,7 +55,9 @@ namespace GamingHub.Api.Repositories
 
         public async Task<Reservation?> Get(int stationId, int reservationId)
         {
-            return await _db.Reservations.FirstOrDefaultAsync(o => o.StationId == stationId && o.Id == reservationId);
+            return await _db.Reservations.Include(o => o.Station).ThenInclude(s => s.Room)
+                                         .Include(o => o.User)
+                                         .FirstOrDefaultAsync(o => o.StationId == stationId && o.Id == reservationId);
         }
 
         public async Task<bool> HasOverlap(int stationId, DateTimeOffset start, DateTimeOffset end, int? excludeReservationId = null)
@@ -74,7 +78,6 @@ namespace GamingHub.Api.Repositories
 
         public async Task<Reservation> Update(Reservation reservation)
         {
-            _db.Reservations.Update(reservation);
             await _db.SaveChangesAsync();
             return reservation;
         }
@@ -83,6 +86,13 @@ namespace GamingHub.Api.Repositories
         {
             _db.Reservations.Remove(reservation);
             await _db.SaveChangesAsync();
+        }
+
+        public async Task<int> CountActiveForUser(string userId)
+        {
+            return await _db.Reservations.CountAsync(o =>
+                o.UserId == userId &&
+                (o.Status == ReservationStatus.Upcoming || o.Status == ReservationStatus.Started));
         }
     }
 }
