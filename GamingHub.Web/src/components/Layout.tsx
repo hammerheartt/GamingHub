@@ -104,8 +104,8 @@ export default function Layout() {
                     <div>
                         <h3>Opening hours</h3>
                         <ul>
-                            <li><Clock size={16} /> Mon–Fri 12:00–02:00</li>
-                            <li><Clock size={16} /> Sat–Sun 10:00–04:00</li>
+                            <li><Clock size={16} /> Open 24/7</li>
+                            <li><Clock size={16} /> Every day, including holidays</li>
                         </ul>
                     </div>
                 </div>
